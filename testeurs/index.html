@@ -230,6 +230,7 @@ document.getElementById("games").innerHTML = GAMES.map((g, i) => `
 
 /* ====== Jeux et applis déjà publiés (facultatif) : {nom, desc, icone, paquet} ====== */
 const SORTIS = [
+ {nom:"BLOOM", desc:"Puzzle de fleurs · Les Îles Vivantes", icone:"", paquet:"com.raphfabre.bloom"},
 ];
 const live = document.getElementById("live");
 if (!SORTIS.length) live.remove(); else live.innerHTML = SORTIS.map(g => `
