@@ -110,6 +110,19 @@ h2.sec{font:700 14px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:
 .btn svg{width:16px;height:16px}
 .soon{display:inline-block;margin-top:18px;padding:10px 14px;border-radius:12px;color:var(--mute);background:rgba(9,14,28,.45);border:1px solid var(--line);font-weight:600}
 
+
+/* ---------- Catalogue (déjà sortis) ---------- */
+.catalog{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 26px;border-radius:var(--radius);
+  background:linear-gradient(120deg,rgba(46,139,255,.14),rgba(21,29,48,.7) 55%);border:1px solid rgba(46,139,255,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.catalog h3{font:700 20px/1.2 Sora,Inter,system-ui,sans-serif}
+.catalog p{color:var(--mute);font-size:15px;margin-top:4px}
+.live{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-bottom:16px}
+.live a{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;text-decoration:none;color:var(--ink);background:rgba(21,29,48,.6);border:1px solid var(--line);transition:border-color .4s var(--ease),transform .4s var(--ease)}
+.live a:hover{border-color:rgba(46,139,255,.4);transform:translateY(-2px)}
+.live .icon{width:52px;height:52px;border-radius:13px}
+.live b{display:block;font-weight:600}.live small{color:var(--mute)}
+
 /* ---------- FAQ ---------- */
 .faq{display:grid;gap:10px;max-width:760px}
 details{border-radius:16px;padding:16px 20px;background:rgba(21,29,48,.6);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -162,6 +175,14 @@ footer a{color:var(--ink)}
   <h2 class="sec reveal" style="animation-delay:.36s">En bêta-test</h2>
   <div class="games" id="games"></div>
 
+
+  <h2 class="sec" style="margin-top:48px">Déjà sur Google Play</h2>
+  <div class="live" id="live"></div>
+  <div class="catalog">
+    <div><h3>Tous nos jeux et applis</h3><p>Retrouve le catalogue complet de MONOVA Games sur le Play Store.</p></div>
+    <a class="btn ghost" href="https://play.google.com/store/apps/dev?id=5062226446252925770">Voir le catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+
   <h2 class="sec" style="margin-top:48px">Questions fréquentes</h2>
   <div class="faq">
     <details><summary>C'est vraiment gratuit ?</summary><p>Oui. La version de test est la même que celle qui sortira, en avant-première. Rien à payer, aucune inscription en dehors de ton compte Google.</p></details>
@@ -206,6 +227,15 @@ document.getElementById("games").innerHTML = GAMES.map((g, i) => `
     <a class="btn ghost" href="https://play.google.com/store/apps/details?id=${esc(g.paquet)}">Ouvrir le Play Store ${ext}</a></li>
   </ol>` : `<span class="soon">Inscriptions bientôt ouvertes</span>`}
  </article>`).join("");
+
+/* ====== Jeux et applis déjà publiés (facultatif) : {nom, desc, icone, paquet} ====== */
+const SORTIS = [
+];
+const live = document.getElementById("live");
+if (!SORTIS.length) live.remove(); else live.innerHTML = SORTIS.map(g => `
+ <a href="https://play.google.com/store/apps/details?id=${esc(g.paquet)}">
+  ${g.icone ? `<span class="icon"><img src="${esc(g.icone)}" alt="" width="52" height="52" loading="lazy"></span>` : `<span class="icon mono" aria-hidden="true">${esc(g.nom[0])}</span>`}
+  <span><b>${esc(g.nom)}</b><small>${esc(g.desc)}</small></span></a>`).join("");
 }
 </script>
 </body>
