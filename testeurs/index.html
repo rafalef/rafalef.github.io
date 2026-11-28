@@ -180,7 +180,7 @@ footer a{color:var(--ink)}
   <div class="live" id="live"></div>
   <div class="catalog">
     <div><h3>Tous nos jeux et applis</h3><p>Retrouve le catalogue complet de MONOVA Games sur le Play Store.</p></div>
-    <a class="btn ghost" href="https://play.google.com/store/search?q=MONOVA%20Games&amp;c=apps">Voir le catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <a class="btn ghost" href="https://play.google.com/store/apps/developer?id=Monovagames">Voir le catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </div>
 
   <h2 class="sec" style="margin-top:48px">Questions fréquentes</h2>
@@ -230,7 +230,7 @@ document.getElementById("games").innerHTML = GAMES.map((g, i) => `
 
 /* ====== Jeux et applis déjà publiés (facultatif) : {nom, desc, icone, paquet} ====== */
 const SORTIS = [
- {nom:"BLOOM", desc:"Puzzle de fleurs · Les Îles Vivantes", icone:"", paquet:"com.raphfabre.bloom"},
+ {nom:"BLOOM", desc:"Puzzle de fleurs · Les Îles Vivantes", icone:"https://play-lh.googleusercontent.com/NtBNW49anTFQDMv6T-hWiqLR0-hjNcKQFxNehUXSssWMRRwaKL4W09F84DbGW-_I2I8b4seUtPMEwPl2CdeBVg=w240-h480", paquet:"com.raphfabre.bloom"},
 ];
 const live = document.getElementById("live");
 if (!SORTIS.length) live.remove(); else live.innerHTML = SORTIS.map(g => `
