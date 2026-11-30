@@ -134,6 +134,24 @@ details p{color:var(--mute);margin-top:10px;font-size:15px}
 footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--ink)}
 
+
+/* ---------- Étape unique + checklist des tests ---------- */
+.once{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.once h3{font:700 22px/1.2 Sora,Inter,system-ui,sans-serif}
+.once p{color:var(--mute);font-size:15px;margin-top:4px;max-width:560px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.progress{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.bar{flex:1;height:10px;border-radius:999px;background:rgba(248,250,252,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ffc08f);transition:width .6s var(--ease)}
+.progress b{font:700 15px Inter;white-space:nowrap}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.row .ghead{flex:1 1 320px}
+.chip{font:600 12px/1 Inter;padding:7px 10px;border-radius:999px;color:var(--mute);background:rgba(248,250,252,.06);border:1px solid var(--line)}
+.chip.ok{color:#bbf7d0;background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.32)}
+.game.done{border-color:rgba(34,197,94,.3)}
+.mark{background:none;border:0;color:var(--mute);font:500 13px Inter;text-decoration:underline;cursor:pointer;padding:4px}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+
 /* Apparition douce */
 .reveal{opacity:0;transform:translateY(12px);animation:rise .9s var(--ease) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -172,9 +190,22 @@ footer a{color:var(--ink)}
     </div>
   </section>
 
-  <h2 class="sec reveal" style="animation-delay:.36s">En bêta-test</h2>
-  <div class="games" id="games"></div>
+  <h2 class="sec reveal" style="animation-delay:.36s">Étape 1 · une seule fois</h2>
+  <article class="game reveal" id="groupCard" style="animation-delay:.42s">
+    <div class="once">
+      <div><h3>Rejoins le groupe des testeurs MONOVA</h3>
+      <p>Avec le compte Google de ton téléphone. Ce groupe t'ouvre l'accès à <b>tous</b> nos tests, présents et futurs, et tu reçois un email à chaque nouveau test.</p></div>
+      <div class="acts">
+        <a class="btn" id="groupBtn" href="https://groups.google.com/g/monovagames">Rejoindre le groupe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <span class="chip" id="groupChip">À faire</span>
+      </div>
+    </div>
+  </article>
 
+  <h2 class="sec reveal" style="animation-delay:.48s">Étape 2 · les tests en cours</h2>
+  <div class="progress reveal" style="animation-delay:.5s"><div class="bar"><i id="barFill"></i></div><b id="barText"></b></div>
+  <div class="games" id="games"></div>
+  <p class="note">Pour chaque test : « Devenir testeur » sur la page Google Play, puis installe et joue quelques minutes. Google demande que chaque testeur accepte chaque test séparément.</p>
 
   <h2 class="sec" style="margin-top:48px">Déjà sur Google Play</h2>
   <div class="live" id="live"></div>
@@ -187,8 +218,9 @@ footer a{color:var(--ink)}
   <div class="faq">
     <details><summary>C'est vraiment gratuit ?</summary><p>Oui. La version de test est la même que celle qui sortira, en avant-première. Rien à payer, aucune inscription en dehors de ton compte Google.</p></details>
     <details><summary>Que dois-je faire en tant que testeur ?</summary><p>Simplement jouer et garder le jeu ou l'appli installé quelques semaines. Si quelque chose ne va pas, signale-le depuis le Play Store ou écris-nous.</p></details>
-    <details><summary>Le lien de l'étape 2 dit que l'appli est introuvable</summary><p>L'étape 1 n'a pas encore été prise en compte. Vérifie que tu as bien rejoint le groupe avec le même compte Google que sur ton téléphone, attends quelques minutes, puis réessaie.</p></details>
-    <details><summary>Comment arrêter le test ?</summary><p>Sur la page de l'étape 2, choisis « Quitter le programme ». Tu peux aussi quitter le groupe.</p></details>
+    <details><summary>Pourquoi accepter chaque test un par un ?</summary><p>C'est la règle de Google Play : rejoindre le groupe donne l'accès, mais chaque test doit être accepté puis installé. Ça prend une minute par jeu, et cette page garde la trace de ceux que tu as déjà faits.</p></details>
+    <details><summary>Le lien « Devenir testeur » dit que l'appli est introuvable</summary><p>L'étape 1 n'a pas encore été prise en compte. Vérifie que tu as bien rejoint le groupe avec le même compte Google que sur ton téléphone, attends quelques minutes, puis réessaie.</p></details>
+    <details><summary>Comment arrêter le test ?</summary><p>Sur la page « Devenir testeur » du jeu, choisis « Quitter le programme ». Tu peux aussi quitter le groupe.</p></details>
   </div>
 
   <footer><span>© MONOVA Games</span><span>Une question ? <a href="mailto:monovagames@gmail.com">monovagames@gmail.com</a></span></footer>
@@ -196,37 +228,70 @@ footer a{color:var(--ink)}
 
 <script>
 {
-/* ====== Un bloc par jeu ou appli en test ======
-   nom, desc  : textes affichés
-   type       : "Jeu" ou "Appli"
-   icone      : chemin de l'icône (img/xxx.webp) ; laisser vide pour une pastille avec l'initiale
-   groupe     : Google Group des testeurs (celui ajouté dans la Play Console, Test fermé > Testeurs)
-   paquet     : nom du package Android
-   Tant que « groupe » contient NOM-DU-GROUPE, la carte affiche « Inscriptions bientôt ouvertes ». */
+/* ====== Groupe unique des testeurs : à ajouter dans CHAQUE test fermé (Play Console > Test fermé > Testeurs) ====== */
+const GROUPE = "https://groups.google.com/g/monovagames";
+
+/* ====== Un bloc par jeu ou appli en test fermé ======
+   nom, desc : textes affichés · type : "Jeu" ou "Appli"
+   icone     : img/xxx.webp, ou vide pour une pastille avec l'initiale
+   paquet    : nom du package Android
+   Nouveau test : ajouter une ligne ici, puis envoyer l'email type au groupe. */
 const GAMES = [
- {nom:"CULTIQ", type:"Jeu", icone:"img/cultiq.webp", desc:"Le quiz de culture générale : défi du jour, Sprint, duels.", groupe:"https://groups.google.com/g/monovagames", paquet:"com.monovagames.cultiq"},
- {nom:"BloomSwipe", type:"Jeu", icone:"", desc:"Le puzzle de fleurs : fais glisser les rangées pour aligner les couleurs.", groupe:"https://groups.google.com/g/monovagames", paquet:"com.monovagames.bloomswipe"},
- {nom:"Cap Civique", type:"Appli", icone:"img/capcivique.webp", desc:"Révisez l'examen civique (carte de séjour pluriannuelle, carte de résident, naturalisation) : questions corrigées, examens blancs et fiches. Application indépendante, non affiliée au ministère de l'Intérieur.", groupe:"https://groups.google.com/g/monovagames", paquet:"com.monovagames.capcivique"},
+ {nom:"CULTIQ", type:"Jeu", icone:"img/cultiq.webp", desc:"Le quiz de culture générale : défi du jour, Sprint, duels.", paquet:"com.monovagames.cultiq"},
+ {nom:"BloomSwipe", type:"Jeu", icone:"", desc:"Le puzzle de fleurs : fais glisser les rangées pour aligner les couleurs.", paquet:"com.monovagames.bloomswipe"},
+ {nom:"Cap Civique", type:"Appli", icone:"img/capcivique.webp", desc:"Révisez l'examen civique (carte de séjour pluriannuelle, carte de résident, naturalisation) : questions corrigées, examens blancs et fiches. Application indépendante, non affiliée au ministère de l'Intérieur.", paquet:"com.monovagames.capcivique"},
 ];
-const ready = g => g.groupe && !g.groupe.includes("NOM-DU-GROUPE");
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ext = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-document.getElementById("games").innerHTML = GAMES.map((g, i) => `
- <article class="game reveal" style="animation-delay:${.42 + i * .08}s">
-  <div class="ghead">
-   ${g.icone ? `<span class="icon"><img src="${esc(g.icone)}" alt="" width="72" height="72" loading="lazy"></span>` : `<span class="icon mono" aria-hidden="true">${esc(g.nom[0])}</span>`}
-   <div><div class="gtitle"><h3>${esc(g.nom)}</h3><span class="tag ${g.type === "Appli" ? "app" : ""}">${esc(g.type || "Jeu")}</span></div>
-   <p class="desc">${esc(g.desc)}</p></div>
+
+/* Progression mémorisée sur cet appareil uniquement */
+const KEY = "monova-testeur";
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+const gBtn = document.getElementById("groupBtn");
+gBtn.href = GROUPE;
+gBtn.addEventListener("click", () => { st.groupe = true; save(); setTimeout(render, 300); });
+
+function render() {
+  const chip = document.getElementById("groupChip");
+  chip.textContent = st.groupe ? "Fait ✓" : "À faire";
+  chip.className = "chip" + (st.groupe ? " ok" : "");
+  document.getElementById("groupCard").classList.toggle("done", !!st.groupe);
+
+  document.getElementById("games").innerHTML = GAMES.map(g => {
+    const done = !!st[g.paquet];
+    return `
+ <article class="game${done ? " done" : ""}">
+  <div class="row">
+   <div class="ghead">
+    ${g.icone ? `<span class="icon"><img src="${esc(g.icone)}" alt="" width="72" height="72" loading="lazy"></span>` : `<span class="icon mono" aria-hidden="true">${esc(g.nom[0])}</span>`}
+    <div><div class="gtitle"><h3>${esc(g.nom)}</h3><span class="tag ${g.type === "Appli" ? "app" : ""}">${esc(g.type || "Jeu")}</span><span class="chip${done ? " ok" : ""}">${done ? "Rejoint ✓" : "À rejoindre"}</span></div>
+    <p class="desc">${esc(g.desc)}</p></div>
+   </div>
+   <div class="acts">
+    <a class="btn${done ? " ghost" : ""}" data-join="${esc(g.paquet)}" href="https://play.google.com/apps/testing/${esc(g.paquet)}">Devenir testeur ${ext}</a>
+    <a class="btn ghost" href="https://play.google.com/store/apps/details?id=${esc(g.paquet)}">Installer ${ext}</a>
+    ${done ? `<button class="mark" data-undo="${esc(g.paquet)}">Annuler</button>` : ""}
+   </div>
   </div>
-  ${ready(g) ? `<ol class="steps">
-   <li><b>Rejoins le groupe des testeurs</b><small>Clique sur « Rejoindre le groupe », connecté avec ton compte Google.</small>
-    <a class="btn" href="${esc(g.groupe)}">Rejoindre le groupe ${ext}</a></li>
-   <li><b>Accepte le test</b><small>Clique sur « Devenir testeur » sur la page Google Play.</small>
-    <a class="btn" href="https://play.google.com/apps/testing/${esc(g.paquet)}">Devenir testeur ${ext}</a></li>
-   <li><b>Installe-le</b><small>${g.type === "Appli" ? "L'appli" : "Le jeu"} apparaît dans le Play Store sous le même compte.</small>
-    <a class="btn ghost" href="https://play.google.com/store/apps/details?id=${esc(g.paquet)}">Ouvrir le Play Store ${ext}</a></li>
-  </ol>` : `<span class="soon">Inscriptions bientôt ouvertes</span>`}
- </article>`).join("");
+ </article>`;
+  }).join("");
+
+  const n = GAMES.filter(g => st[g.paquet]).length;
+  document.getElementById("barFill").style.width = (GAMES.length ? n / GAMES.length * 100 : 0) + "%";
+  document.getElementById("barText").textContent = `${n} / ${GAMES.length} test${GAMES.length > 1 ? "s" : ""} rejoint${n > 1 ? "s" : ""}`;
+}
+
+document.getElementById("games").addEventListener("click", e => {
+  const j = e.target.closest("[data-join]");
+  if (j) { st[j.dataset.join] = true; save(); setTimeout(render, 300); return; }
+  const u = e.target.closest("[data-undo]");
+  if (u) { delete st[u.dataset.undo]; save(); render(); }
+});
+render();
 
 /* ====== Jeux et applis déjà publiés (facultatif) : {nom, desc, icone, paquet} ====== */
 const SORTIS = [
