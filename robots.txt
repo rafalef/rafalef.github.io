@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rafalef.github.io/sitemap.xml

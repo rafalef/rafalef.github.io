@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examen civique 2026 : test gratuit de 20 questions corrigées</title>
+<meta name="description" content="Entraînez-vous gratuitement à l'examen civique (carte de séjour pluriannuelle, carte de résident, naturalisation) : 20 questions corrigées sur les 5 thèmes officiels, avec votre score immédiat.">
+<link rel="canonical" href="https://rafalef.github.io/examen-civique/">
+<meta name="theme-color" content="#0b6b6b">
+<meta property="og:title" content="Examen civique : sauriez-vous répondre ? Test gratuit de 20 questions">
+<meta property="og:description" content="20 questions corrigées sur les 5 thèmes officiels de l'examen civique. Il faut 80 % pour réussir le vrai examen.">
+<meta property="og:image" content="https://rafalef.github.io/testeurs/img/capcivique.webp">
+<meta property="og:url" content="https://rafalef.github.io/examen-civique/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment se déroule l'examen civique ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est un QCM de 40 questions en français, sur ordinateur ou tablette, en 45 minutes au maximum. Chaque question propose 4 réponses, dont une seule est juste."}}, {"@type": "Question", "name": "Combien de bonnes réponses faut-il pour réussir ?", "acceptedAnswer": {"@type": "Answer", "text": "Il faut au moins 32 bonnes réponses sur 40, soit 80 %."}}, {"@type": "Question", "name": "Quels types de questions ?", "acceptedAnswer": {"@type": "Answer", "text": "28 questions de connaissance et 12 mises en situation, réparties sur les 5 thèmes de la formation civique : principes et valeurs de la République, système institutionnel et politique, droits et devoirs, histoire, géographie et culture, vivre dans la société française."}}, {"@type": "Question", "name": "Ce test est-il officiel ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. C'est un entraînement gratuit proposé par MONOVA Games, indépendant du ministère de l'Intérieur. Les questions et fiches officielles sont publiées par le ministère sur formation-civique.interieur.gouv.fr."}}]}</script>
+<style>
+:root{--bg:#f4f7f7;--card:#fff;--ink:#15253a;--mute:#4f5d6e;--line:#dde5e7;--acc:#0b6b6b;--acc2:#0e8585;--ok:#15803d;--okbg:#e8f6ec;--ko:#b42318;--kobg:#fdecea;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+header.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+header.top img{width:44px;height:44px;border-radius:12px}
+header.top b{display:block;font-size:17px}header.top small{color:var(--mute);font-size:13px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;letter-spacing:-.02em}
+.lead{color:var(--mute);margin:12px 0 20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:26px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.facts b{display:block;font-size:22px;color:var(--acc)}.facts span{font-size:14px;color:var(--mute)}
+.score{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 14px;margin:0 -16px 16px;background:rgba(244,247,247,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+ol.qs{list-style:none;display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.th{color:var(--acc);font-weight:600}
+.q h3{font-size:18px;line-height:1.4;margin-bottom:12px}
+.opts{list-style:none;display:grid;gap:8px}
+.opts button{width:100%;text-align:left;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opts button:hover:not(:disabled){border-color:var(--acc2)}
+.opts button:disabled{cursor:default}
+.opts .good{background:var(--okbg);border-color:var(--ok);font-weight:600}
+.opts .bad{background:var(--kobg);border-color:var(--ko)}
+.ex{margin-top:12px;font-size:15px;color:var(--mute);border-left:3px solid var(--acc);padding-left:12px}
+.ex b.okt{color:var(--ok)}.ex b.kot{color:var(--ko)}
+.result{margin-top:22px;background:var(--acc);color:#fff;border-radius:var(--r);padding:24px}
+.result h2{font-size:28px;line-height:1.2}.result p{margin-top:8px;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font:600 16px system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;background:#fff;color:var(--acc)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.app{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.app img{width:64px;height:64px;border-radius:16px}.app div{flex:1 1 240px}.app p{color:var(--mute);font-size:15px}
+.app .btn{background:var(--acc);color:#fff}
+h2.sec{font-size:20px;margin:36px 0 12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}details p{color:var(--mute);margin-top:8px;font-size:15px}
+footer{margin-top:36px;font-size:14px;color:var(--mute)}footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><img src="/testeurs/img/capcivique.webp" alt="" width="44" height="44"><div><b>Cap Civique</b><small>Entraînement gratuit à l'examen civique</small></div></header>
+
+<h1>Examen civique 2026 : testez-vous en 20 questions</h1>
+<p class="lead">Carte de séjour pluriannuelle, carte de résident ou naturalisation : entraînez-vous gratuitement sur les 5 thèmes officiels. Cliquez sur une réponse pour voir tout de suite la correction.</p>
+<div class="facts">
+<div><b>40</b><span>questions à l'examen</span></div>
+<div><b>45 min</b><span>au maximum</span></div>
+<div><b>32 / 40</b><span>pour réussir (80 %)</span></div>
+<div><b>5</b><span>thèmes officiels</span></div>
+</div>
+
+<div class="score" aria-live="polite"><span id="sc">0 / 20 réponses</span><div class="bar"><i id="bf"></i></div><span id="pt">0 bonne</span></div>
+
+<ol class="qs">
+<li class="q" id="q1" data-ok="0">
+<p class="meta"><span>Question 1 / 20</span><span class="th">Principes et valeurs · Connaissance</span></p>
+<h3>Quelle est la devise de la République française ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">Liberté, Égalité, Fraternité</button></li><li><button type="button" data-i="1">Travail, Famille, Patrie</button></li><li><button type="button" data-i="2">Unité, Progrès, Justice</button></li><li><button type="button" data-i="3">Liberté, Sécurité, Prospérité</button></li></ol>
+<p class="ex" hidden><b></b> La devise « Liberté, Égalité, Fraternité » est inscrite dans la Constitution et sur les bâtiments publics.</p>
+</li>
+<li class="q" id="q2" data-ok="1">
+<p class="meta"><span>Question 2 / 20</span><span class="th">Principes et valeurs · Connaissance</span></p>
+<h3>Que garantit la laïcité ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">L&#x27;interdiction de toutes les religions</button></li><li><button type="button" data-i="1">La neutralité de l&#x27;État et la liberté de croire ou de ne pas croire</button></li><li><button type="button" data-i="2">Une religion officielle pour tous les Français</button></li><li><button type="button" data-i="3">L&#x27;obligation de pratiquer une religion</button></li></ol>
+<p class="ex" hidden><b></b> L&#x27;État ne reconnaît ni ne finance aucun culte ; chacun est libre de croire, de ne pas croire ou de changer de religion.</p>
+</li>
+<li class="q" id="q3" data-ok="2">
+<p class="meta"><span>Question 3 / 20</span><span class="th">Principes et valeurs · Connaissance</span></p>
+<h3>Quel est l&#x27;hymne national de la France ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">Le Chant des partisans</button></li><li><button type="button" data-i="1">L&#x27;Internationale</button></li><li><button type="button" data-i="2">La Marseillaise</button></li><li><button type="button" data-i="3">Le Chant du départ</button></li></ol>
+<p class="ex" hidden><b></b> La Marseillaise, écrite en 1792 par Rouget de Lisle, est l&#x27;hymne national.</p>
+</li>
+<li class="q" id="q4" data-ok="0">
+<p class="meta"><span>Question 4 / 20</span><span class="th">Principes et valeurs · Connaissance</span></p>
+<h3>Quelle figure symbolise la République française ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">Marianne</button></li><li><button type="button" data-i="1">Jeanne d&#x27;Arc</button></li><li><button type="button" data-i="2">Clovis</button></li><li><button type="button" data-i="3">Charlemagne</button></li></ol>
+<p class="ex" hidden><b></b> Marianne, femme coiffée d&#x27;un bonnet phrygien, représente la République. Son buste est présent dans les mairies.</p>
+</li>
+<li class="q" id="q5" data-ok="1">
+<p class="meta"><span>Question 5 / 20</span><span class="th">Principes et valeurs · Connaissance</span></p>
+<h3>Que prévoit la loi de 1905 ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">Le droit de vote des femmes</button></li><li><button type="button" data-i="1">La séparation des Églises et de l&#x27;État</button></li><li><button type="button" data-i="2">L&#x27;abolition de l&#x27;esclavage</button></li><li><button type="button" data-i="3">L&#x27;école gratuite</button></li></ol>
+<p class="ex" hidden><b></b> La loi du 9 décembre 1905 sépare les Églises et l&#x27;État : c&#x27;est un pilier de la laïcité.</p>
+</li>
+<li class="q" id="q6" data-ok="1">
+<p class="meta"><span>Question 6 / 20</span><span class="th">Institutions · Connaissance</span></p>
+<h3>Pour combien de temps le président de la République est-il élu ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">4 ans</button></li><li><button type="button" data-i="1">5 ans</button></li><li><button type="button" data-i="2">6 ans</button></li><li><button type="button" data-i="3">7 ans</button></li></ol>
+<p class="ex" hidden><b></b> Depuis 2002, le mandat présidentiel dure 5 ans (quinquennat).</p>
+</li>
+<li class="q" id="q7" data-ok="2">
+<p class="meta"><span>Question 7 / 20</span><span class="th">Institutions · Connaissance</span></p>
+<h3>Qui vote les lois en France ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">Le président de la République seul</button></li><li><button type="button" data-i="1">Le Conseil constitutionnel</button></li><li><button type="button" data-i="2">Le Parlement : l&#x27;Assemblée nationale et le Sénat</button></li><li><button type="button" data-i="3">Les préfets</button></li></ol>
+<p class="ex" hidden><b></b> Le Parlement, composé de l&#x27;Assemblée nationale et du Sénat, vote les lois.</p>
+</li>
+<li class="q" id="q8" data-ok="3">
+<p class="meta"><span>Question 8 / 20</span><span class="th">Institutions · Connaissance</span></p>
+<h3>De quelle année date la Constitution de la Ve République ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">1789</button></li><li><button type="button" data-i="1">1875</button></li><li><button type="button" data-i="2">1946</button></li><li><button type="button" data-i="3">1958</button></li></ol>
+<p class="ex" hidden><b></b> La Constitution actuelle a été adoptée en 1958.</p>
+</li>
+<li class="q" id="q9" data-ok="0">
+<p class="meta"><span>Question 9 / 20</span><span class="th">Institutions · Connaissance</span></p>
+<h3>Qui dirige l&#x27;action du Gouvernement ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">Le Premier ministre</button></li><li><button type="button" data-i="1">Le président du Sénat</button></li><li><button type="button" data-i="2">Le maire de Paris</button></li><li><button type="button" data-i="3">Le ministre de l&#x27;Intérieur</button></li></ol>
+<p class="ex" hidden><b></b> Le Premier ministre dirige l&#x27;action du Gouvernement ; il est nommé par le président de la République.</p>
+</li>
+<li class="q" id="q10" data-ok="0">
+<p class="meta"><span>Question 10 / 20</span><span class="th">Institutions · Connaissance</span></p>
+<h3>Combien de régions compte la France métropolitaine ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">13</button></li><li><button type="button" data-i="1">18</button></li><li><button type="button" data-i="2">22</button></li><li><button type="button" data-i="3">101</button></li></ol>
+<p class="ex" hidden><b></b> La France métropolitaine compte 13 régions (18 avec les régions d&#x27;outre-mer).</p>
+</li>
+<li class="q" id="q11" data-ok="1">
+<p class="meta"><span>Question 11 / 20</span><span class="th">Droits et devoirs · Connaissance</span></p>
+<h3>À partir de quel âge peut-on voter en France ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">16 ans</button></li><li><button type="button" data-i="1">18 ans</button></li><li><button type="button" data-i="2">20 ans</button></li><li><button type="button" data-i="3">21 ans</button></li></ol>
+<p class="ex" hidden><b></b> Le droit de vote s&#x27;acquiert à 18 ans pour les citoyens français.</p>
+</li>
+<li class="q" id="q12" data-ok="2">
+<p class="meta"><span>Question 12 / 20</span><span class="th">Droits et devoirs · Mise en situation</span></p>
+<h3>Un propriétaire refuse de louer son logement à une personne à cause de son origine. Que dit la loi ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">C&#x27;est son droit de propriétaire</button></li><li><button type="button" data-i="1">C&#x27;est autorisé s&#x27;il n&#x27;y a pas de contrat écrit</button></li><li><button type="button" data-i="2">C&#x27;est une discrimination interdite et punie par la loi</button></li><li><button type="button" data-i="3">C&#x27;est autorisé en zone rurale</button></li></ol>
+<p class="ex" hidden><b></b> Refuser un logement en raison de l&#x27;origine est une discrimination, interdite et punie par la loi.</p>
+</li>
+<li class="q" id="q13" data-ok="0">
+<p class="meta"><span>Question 13 / 20</span><span class="th">Droits et devoirs · Connaissance</span></p>
+<h3>Entre quels âges l&#x27;instruction est-elle obligatoire en France ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">3 à 16 ans</button></li><li><button type="button" data-i="1">6 à 14 ans</button></li><li><button type="button" data-i="2">5 à 18 ans</button></li><li><button type="button" data-i="3">6 à 16 ans</button></li></ol>
+<p class="ex" hidden><b></b> Depuis 2019, l&#x27;instruction est obligatoire pour tous les enfants de 3 à 16 ans.</p>
+</li>
+<li class="q" id="q14" data-ok="1">
+<p class="meta"><span>Question 14 / 20</span><span class="th">Droits et devoirs · Mise en situation</span></p>
+<h3>Une femme et un homme occupent le même poste avec les mêmes compétences. Que doit-il en être de leur salaire ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">L&#x27;homme peut être mieux payé</button></li><li><button type="button" data-i="1">Il doit être égal</button></li><li><button type="button" data-i="2">C&#x27;est à l&#x27;employeur de décider librement</button></li><li><button type="button" data-i="3">La femme peut être mieux payée</button></li></ol>
+<p class="ex" hidden><b></b> L&#x27;égalité de rémunération entre les femmes et les hommes, à travail égal, est une obligation légale.</p>
+</li>
+<li class="q" id="q15" data-ok="1">
+<p class="meta"><span>Question 15 / 20</span><span class="th">Histoire et culture · Connaissance</span></p>
+<h3>Quel événement de 1789 est associé au 14 juillet ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">Le sacre de Napoléon</button></li><li><button type="button" data-i="1">La prise de la Bastille</button></li><li><button type="button" data-i="2">La fin de la Première Guerre mondiale</button></li><li><button type="button" data-i="3">L&#x27;abolition de la monarchie</button></li></ol>
+<p class="ex" hidden><b></b> Le 14 juillet 1789, les Parisiens prennent la Bastille : c&#x27;est un symbole de la Révolution française.</p>
+</li>
+<li class="q" id="q16" data-ok="2">
+<p class="meta"><span>Question 16 / 20</span><span class="th">Histoire et culture · Connaissance</span></p>
+<h3>En quelle année les femmes obtiennent-elles le droit de vote en France ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">1789</button></li><li><button type="button" data-i="1">1905</button></li><li><button type="button" data-i="2">1944</button></li><li><button type="button" data-i="3">1968</button></li></ol>
+<p class="ex" hidden><b></b> Le droit de vote des femmes est accordé en 1944 ; elles votent pour la première fois en 1945.</p>
+</li>
+<li class="q" id="q17" data-ok="0">
+<p class="meta"><span>Question 17 / 20</span><span class="th">Histoire et culture · Connaissance</span></p>
+<h3>En quelle année est adoptée la Déclaration des droits de l&#x27;homme et du citoyen ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">1789</button></li><li><button type="button" data-i="1">1848</button></li><li><button type="button" data-i="2">1905</button></li><li><button type="button" data-i="3">1958</button></li></ol>
+<p class="ex" hidden><b></b> La Déclaration des droits de l&#x27;homme et du citoyen date du 26 août 1789.</p>
+</li>
+<li class="q" id="q18" data-ok="2">
+<p class="meta"><span>Question 18 / 20</span><span class="th">Histoire et culture · Connaissance</span></p>
+<h3>En quelle année la peine de mort est-elle abolie en France ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">1945</button></li><li><button type="button" data-i="1">1968</button></li><li><button type="button" data-i="2">1981</button></li><li><button type="button" data-i="3">2000</button></li></ol>
+<p class="ex" hidden><b></b> La peine de mort est abolie en 1981, à l&#x27;initiative du garde des Sceaux Robert Badinter.</p>
+</li>
+<li class="q" id="q19" data-ok="0">
+<p class="meta"><span>Question 19 / 20</span><span class="th">Vivre en France · Connaissance</span></p>
+<h3>Quel est le numéro d&#x27;appel d&#x27;urgence européen, valable partout en France ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">112</button></li><li><button type="button" data-i="1">118</button></li><li><button type="button" data-i="2">911</button></li><li><button type="button" data-i="3">3615</button></li></ol>
+<p class="ex" hidden><b></b> Le 112 fonctionne dans toute l&#x27;Union européenne. Il existe aussi le 15 (SAMU), le 17 (police) et le 18 (pompiers).</p>
+</li>
+<li class="q" id="q20" data-ok="1">
+<p class="meta"><span>Question 20 / 20</span><span class="th">Vivre en France · Mise en situation</span></p>
+<h3>Votre employeur vous propose de travailler sans contrat et sans vous déclarer. De quoi s&#x27;agit-il ?</h3>
+<ol class="opts"><li><button type="button" data-i="0">D&#x27;un arrangement légal si vous êtes d&#x27;accord</button></li><li><button type="button" data-i="1">De travail dissimulé, interdit par la loi</button></li><li><button type="button" data-i="2">D&#x27;une période d&#x27;essai normale</button></li><li><button type="button" data-i="3">D&#x27;un statut d&#x27;auto-entrepreneur</button></li></ol>
+<p class="ex" hidden><b></b> Travailler sans être déclaré, c&#x27;est du travail dissimulé : c&#x27;est interdit et vous prive de vos droits (santé, retraite, chômage).</p>
+</li>
+</ol>
+
+<div class="result" id="res" hidden>
+<h2 id="rt"></h2>
+<p id="rp"></p>
+<div class="btns">
+<button class="btn" id="share" type="button">Défier un proche</button>
+<button class="btn line" id="again" type="button">Recommencer</button>
+</div>
+</div>
+
+<div class="app">
+<img src="/testeurs/img/capcivique.webp" alt="" width="64" height="64">
+<div><b>Préparez l'examen en entier avec l'appli Cap Civique</b><p>Des questions corrigées, des examens blancs et des fiches de révision. Gratuit, sur Android, en avant-première pour les testeurs.</p></div>
+<a class="btn" href="/testeurs/?from=examen-civique">Tester l'appli</a>
+</div>
+
+<h2 class="sec">L'examen civique en bref</h2>
+<details><summary>Comment se déroule l&#x27;examen civique ?</summary><p>C&#x27;est un QCM de 40 questions en français, sur ordinateur ou tablette, en 45 minutes au maximum. Chaque question propose 4 réponses, dont une seule est juste.</p></details><details><summary>Combien de bonnes réponses faut-il pour réussir ?</summary><p>Il faut au moins 32 bonnes réponses sur 40, soit 80 %.</p></details><details><summary>Quels types de questions ?</summary><p>28 questions de connaissance et 12 mises en situation, réparties sur les 5 thèmes de la formation civique : principes et valeurs de la République, système institutionnel et politique, droits et devoirs, histoire, géographie et culture, vivre dans la société française.</p></details><details><summary>Ce test est-il officiel ?</summary><p>Non. C&#x27;est un entraînement gratuit proposé par MONOVA Games, indépendant du ministère de l&#x27;Intérieur. Les questions et fiches officielles sont publiées par le ministère sur formation-civique.interieur.gouv.fr.</p></details>
+
+<footer><p>Cap Civique est une application indépendante, non affiliée au ministère de l'Intérieur. Les questions et fiches officielles sont publiées sur <a href="https://formation-civique.interieur.gouv.fr/">formation-civique.interieur.gouv.fr</a>.</p><p style="margin-top:8px">© MONOVA Games · <a href="mailto:monovagames@gmail.com">monovagames@gmail.com</a></p></footer>
+</div>
+<script>
+{
+const qs=[...document.querySelectorAll(".q")],N=qs.length;let done=0,good=0;
+const sc=document.getElementById("sc"),pt=document.getElementById("pt"),bf=document.getElementById("bf");
+function upd(){sc.textContent=done+" / "+N+" réponses";pt.textContent=good+" bonne"+(good>1?"s":"");bf.style.width=(done/N*100)+"%";
+ if(done===N){const r=document.getElementById("res"),pc=Math.round(good/N*100);r.hidden=false;
+  document.getElementById("rt").textContent="Votre score : "+good+" / "+N+" ("+pc+" %)";
+  document.getElementById("rp").textContent=pc>=80?"Bravo, vous êtes au-dessus des 80 % demandés à l'examen. Entraînez-vous sur un examen blanc complet de 40 questions pour confirmer.":"Il faut 80 % pour réussir le vrai examen. Révisez les corrections ci-dessus et entraînez-vous sur des examens blancs complets.";
+  r.scrollIntoView({behavior:"smooth",block:"center"});}}
+qs.forEach(q=>q.querySelector(".opts").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||q.dataset.a)return;
+ const ok=+q.dataset.ok,i=+b.dataset.i,bs=q.querySelectorAll(".opts button");q.dataset.a=1;
+ bs.forEach(x=>x.disabled=true);bs[ok].classList.add("good");if(i!==ok)b.classList.add("bad");
+ const ex=q.querySelector(".ex"),t=ex.querySelector("b");t.textContent=i===ok?"Bonne réponse.":"Mauvaise réponse.";t.className=i===ok?"okt":"kot";ex.hidden=false;
+ done++;if(i===ok)good++;upd();}));
+document.getElementById("again").addEventListener("click",()=>{qs.forEach(q=>{delete q.dataset.a;q.querySelectorAll(".opts button").forEach(x=>{x.disabled=false;x.className=""});q.querySelector(".ex").hidden=true});done=good=0;document.getElementById("res").hidden=true;upd();window.scrollTo({top:0,behavior:"smooth"});});
+document.getElementById("share").addEventListener("click",async()=>{
+ const txt="J'ai eu "+good+"/"+N+" au test d'entraînement à l'examen civique. Et toi ?",url="https://rafalef.github.io/examen-civique/";
+ try{if(navigator.share){await navigator.share({title:"Examen civique",text:txt,url});return;}}catch(e){return;}
+ try{await navigator.clipboard.writeText(txt+" "+url);document.getElementById("share").textContent="Lien copié ✓";}catch(e){}});
+upd();
+}
+</script>
+</body>
+</html>
