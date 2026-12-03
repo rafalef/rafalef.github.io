@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONOVA Games · Nos sites, applis et jeux</title>
+<meta name="description" content="Tous les sites, applis et jeux de MONOVA Games : Cap Civique, Cap Côtier, Objectif Recrue, ORIQELA, BLOOM et Vigiari.">
+<link rel="canonical" href="https://rafalef.github.io/">
+<meta name="theme-color" content="#090E1C">
+<meta property="og:title" content="MONOVA Games · Nos sites, applis et jeux">
+<meta property="og:description" content="Révisions d'examens, jeux de réflexion, jeux mobiles et outils pour les pros.">
+<meta property="og:image" content="https://rafalef.github.io/testeurs/img/partage.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"MONOVA Games","url":"https://rafalef.github.io/","email":"monovagames@gmail.com",
+ "sameAs":["https://capcivique.app/","https://capcotier.com/","https://objectifrecrue.com/","https://oriqela.com/","https://vigiari.com/","https://play.google.com/store/apps/developer?id=Monovagames"]}
+</script>
+<style>
+:root{--bg:#090E1C;--card:#151D30;--ink:#F8FAFC;--mute:#A9B4C7;--line:rgba(248,250,252,.09);--accent:#FF853F;--accent-2:#FF9E62;--radius:22px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(60vmax 50vmax at -10% 110%,rgba(255,106,31,.16),transparent 60%),radial-gradient(55vmax 45vmax at 110% -10%,rgba(31,109,255,.16),transparent 60%),var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--accent),#ff5f2e 55%,#2e5bff);box-shadow:0 6px 22px -6px rgba(255,133,63,.6)}
+.logo svg{width:20px;height:20px}
+.brand b{font:700 17px/1 Sora,Inter,system-ui,sans-serif;letter-spacing:.06em}
+.brand small{display:block;font:500 11px/1.4 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.hero{padding:56px 0 24px;max-width:720px}
+h1{font:800 clamp(36px,6.4vw,60px)/1.05 Sora,Inter,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 16px}
+h1 span{color:var(--accent)}
+.lead{font-size:clamp(16px,2.2vw,19px);color:#cbd5e1;max-width:620px}
+h2{font:700 14px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:44px 0 18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:var(--radius);text-decoration:none;color:var(--ink);
+  background:linear-gradient(180deg,rgba(21,29,48,.85),rgba(21,29,48,.65));border:1px solid var(--line);transition:transform .4s var(--ease),border-color .4s var(--ease)}
+.card:hover{transform:translateY(-2px);border-color:rgba(255,133,63,.35)}
+.card:focus-visible{outline:2px solid #ffd0b1;outline-offset:3px}
+.head{display:flex;gap:14px;align-items:center}
+.icon{flex:none;width:52px;height:52px;border-radius:14px;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.icon img{width:100%;height:100%;display:block;object-fit:cover}
+.icon.mono{font:800 22px Sora,Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(140deg,#ff853f,#e2446c 50%,#3b5bff)}
+.card h3{font:700 20px/1.2 Sora,Inter,system-ui,sans-serif}
+.card .url{font-size:13px;color:var(--accent-2)}
+.card p{color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tags span{font:600 11px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:8px;color:#dbe3ef;background:rgba(248,250,252,.06);border:1px solid var(--line)}
+.beta{margin-top:44px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 26px;border-radius:var(--radius);
+  background:linear-gradient(120deg,rgba(255,133,63,.14),rgba(21,29,48,.7) 55%);border:1px solid rgba(255,133,63,.25)}
+.beta h3{font:700 20px/1.2 Sora,Inter,system-ui,sans-serif}
+.beta p{color:var(--mute);font-size:15px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;font:600 15px Inter;text-decoration:none;color:#1a0b02;background:linear-gradient(180deg,#ffa063,var(--accent))}
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+@media (max-width:560px){.wrap{padding:20px 16px 48px}.hero{padding:36px 0 16px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/">
+    <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V7l8 7 8-7v11"/></svg></span>
+    <span><b>MONOVA GAMES</b><small>Studio indépendant</small></span>
+  </a>
+
+  <section class="hero">
+    <h1>Des outils gratuits <span>qui font le travail</span>.</h1>
+    <p class="lead">MONOVA Games est un petit studio français indépendant. Nous créons des sites et des applis pour réviser un examen, entraîner son esprit ou simplement jouer, avec l'essentiel gratuit et sans abonnement forcé.</p>
+  </section>
+
+  <h2>Réviser un examen</h2>
+  <div class="grid">
+    <a class="card" href="https://capcivique.app/?utm_source=monova&amp;utm_medium=hub">
+      <div class="head"><span class="icon"><img src="img/capcivique.png" alt="" width="52" height="52"></span><div><h3>Cap Civique</h3><span class="url">capcivique.app</span></div></div>
+      <p>Préparer l'examen civique (carte de séjour pluriannuelle, carte de résident, naturalisation) : questions corrigées, examens blancs et fiches.</p>
+      <div class="tags"><span>Site</span><span>Android</span></div>
+    </a>
+    <a class="card" href="https://capcotier.com/?utm_source=monova&amp;utm_medium=hub">
+      <div class="head"><span class="icon"><img src="img/capcotier.svg" alt="" width="52" height="52"></span><div><h3>Cap Côtier</h3><span class="url">capcotier.com</span></div></div>
+      <p>S'entraîner au code du permis bateau option côtière : entraînement par thème et examens blancs.</p>
+      <div class="tags"><span>Site</span><span>Android</span></div>
+    </a>
+    <a class="card" href="https://objectifrecrue.com/?utm_source=monova&amp;utm_medium=hub">
+      <div class="head"><span class="icon mono" aria-hidden="true">R</span><div><h3>Objectif Recrue</h3><span class="url">objectifrecrue.com</span></div></div>
+      <p>Préparer les tests psychotechniques des recrutements de l'armée, de la gendarmerie et de la police.</p>
+      <div class="tags"><span>Site</span></div>
+    </a>
+  </div>
+
+  <h2>Jouer et s'entraîner l'esprit</h2>
+  <div class="grid">
+    <a class="card" href="https://oriqela.com/?utm_source=monova&amp;utm_medium=hub">
+      <div class="head"><span class="icon"><img src="img/oriqela.png" alt="" width="52" height="52"></span><div><h3>ORIQELA</h3><span class="url">oriqela.com</span></div></div>
+      <p>Jeux de réflexion quotidiens et gratuits : Sudoku, Binaire, Killer, Mot du jour…</p>
+      <div class="tags"><span>Site</span></div>
+    </a>
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.raphfabre.bloom">
+      <div class="head"><span class="icon"><img src="https://play-lh.googleusercontent.com/NtBNW49anTFQDMv6T-hWiqLR0-hjNcKQFxNehUXSssWMRRwaKL4W09F84DbGW-_I2I8b4seUtPMEwPl2CdeBVg=w240-h480" alt="" width="52" height="52" loading="lazy"></span><div><h3>BLOOM</h3><span class="url">Google Play</span></div></div>
+      <p>Puzzle de fleurs : Les Îles Vivantes.</p>
+      <div class="tags"><span>Android</span></div>
+    </a>
+  </div>
+
+  <h2>Pour les professionnels</h2>
+  <div class="grid">
+    <a class="card" href="https://vigiari.com/?utm_source=monova&amp;utm_medium=hub">
+      <div class="head"><span class="icon mono" aria-hidden="true">V</span><div><h3>Vigiari</h3><span class="url">vigiari.com</span></div></div>
+      <p>Veille des marchés publics : repérer à l'avance les contrats qui arrivent à échéance.</p>
+      <div class="tags"><span>Service en ligne</span></div>
+    </a>
+  </div>
+
+  <div class="beta">
+    <div><h3>Jouer avant tout le monde</h3><p>Testez gratuitement nos prochains jeux et applis avant leur sortie sur Google Play.</p></div>
+    <a class="btn" href="/testeurs/">Devenir testeur</a>
+  </div>
+
+  <footer><span>© MONOVA Games</span><span>Contact : <a href="mailto:monovagames@gmail.com">monovagames@gmail.com</a></span></footer>
+</div>
+</body>
+</html>
